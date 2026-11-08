@@ -15,6 +15,7 @@ let config: PuzzleConfig = {
     password: 'hepxcrrq'
   },
   prod: {
+    input: false,
     answers: {
       part1: 'hepxxyzz',
       part2: 'heqaabcc'

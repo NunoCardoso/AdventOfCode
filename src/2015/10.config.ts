@@ -19,6 +19,7 @@ let config: PuzzleConfig = {
     }
   },
   prod: {
+    input: false,
     answers: {
       part1: 360154,
       part2: 5103798

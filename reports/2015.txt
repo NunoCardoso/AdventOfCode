@@ -1,31 +1,41 @@
-╔═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-║                                                🎅 Advent of Code 2015 🎅                                              ║
-╠═════╦════════════════════════════════════════╦══════════════╦════════════════╦═════════════╦═══════════╦══════════════╣
-║ Day ║ Title                                  ║ Difficulty   ║ Part 1         ║ Part 2      ║ Time      ║ Tags         ║
-╠═════╬════════════════════════════════════════╬══════════════╬════════════════╬═════════════╬═══════════╬══════════════╣
-║ 1   ║ Not Quite Lisp                         ║ 🐣 Very easy ║ 🟢 232         ║ 🟢 1783     ║ 🟢 0.003s ║              ║
-║ 2   ║ I Was Told There Would Be No Math      ║ 🐣 Very easy ║ 🟢 1586300     ║ 🟢 3737498  ║ 🟢 0.004s ║              ║
-║ 3   ║ Perfectly Spherical Houses in a Vacuum ║ 🐣 Very easy ║ 🟢 2565        ║ 🟢 2639     ║ 🟢 0.003s ║              ║
-║ 4   ║ The Ideal Stocking Stuffer             ║ 🐣 Very easy ║ 🟢 117946      ║ 🟢 3938038  ║ 🔴 2.689s ║ MD5          ║
-║ 5   ║ Doesn't He Have Intern-Elves For This? ║ 🐣 Very easy ║ 🟢 238         ║ 🟢 69       ║ 🟢 0.004s ║ Regex        ║
-║ 6   ║ Probably a Fire Hazard                 ║ 🕺 Easy      ║ 🟢 377891      ║ 🟢 14110788 ║ 🟢 0.373s ║              ║
-║ 7   ║ Some Assembly Required                 ║ 🕺 Easy      ║ 🟢 3176        ║ 🟢 14710    ║ 🟢 0.003s ║ Recursion    ║
-║ 8   ║ Matchsticks                            ║ 🕺 Easy      ║ 🟢 1333        ║ 🟢 2046     ║ 🟢 0.001s ║              ║
-║ 9   ║ All in a Single Night                  ║ 🕺 Easy      ║ 🟢 251         ║ 🟢 898      ║ 🟢 0.026s ║ Permutation  ║
-║ 10  ║ Elves Look, Elves Say                  ║ 🕺 Easy      ║ 🟢 360154      ║ 🟢 5103798  ║ 🟢 0.086s ║              ║
-║ 11  ║ Corporate Policy                       ║ 🐣 Very easy ║ 🟢 hepxxyzz    ║ 🟢 heqaabcc ║ 🟢 0.385s ║              ║
-║ 12  ║ JSAbacusFramework.io                   ║ 🕺 Easy      ║ 🟢 119433      ║ 🟢 68466    ║ 🟢 0.001s ║ Recursion    ║
-║ 13  ║ Knights of the Dinner Table            ║ 🕺 Easy      ║ 🟢 664         ║ 🟢 640      ║ 🟢 0.293s ║ Permutation  ║
-║ 14  ║ Reindeer Olympics                      ║ 🕺 Easy      ║ 🟢 2696        ║ 🟢 1084     ║ 🟢 0.003s ║              ║
-║ 15  ║ Science for Hungry People              ║ 🔨 Medium    ║ 🟢 18965440    ║ 🟢 15862900 ║ 🟢 0.053s ║              ║
-║ 16  ║ Aunt Sue                               ║ 🐣 Very easy ║ 🟢 373         ║ 🟢 260      ║ 🟢 0.003s ║              ║
-║ 17  ║ No Such Thing as Too Much              ║ 🔨 Medium    ║ 🟢 4372        ║ 🟢 4        ║ 🟢 0.02s  ║ Combination  ║
-║ 18  ║ Like a GIF For Your Yard               ║ 🔨 Medium    ║ 🟢 768         ║ 🟢 781      ║ 🟢 0.066s ║              ║
-║ 19  ║ Medicine for Rudolph                   ║ 😡 Hard      ║ 🟢 576         ║ 🟢 207      ║ 🟢 0.004s ║              ║
-║ 20  ║ Infinite Elves and Infinite Houses     ║ 🔨 Medium    ║ 🟢 776160      ║ 🟢 786240   ║ 🟢 0.456s ║              ║
-║ 21  ║ RPG Simulator 20XX                     ║ 🔨 Medium    ║ 🟢 78          ║ 🟢 148      ║ 🟢 0.005s ║              ║
-║ 22  ║ Wizard Simulator 20XX                  ║ 😡 Hard      ║ 🟢 900         ║ 🟢 1216     ║ 🟢 0.612s ║ Path-finding ║
-║ 23  ║ Opening the Turing Lock                ║ 🕺 Easy      ║ 🟢 170         ║ 🟢 247      ║ 🟢 0.002s ║              ║
-║ 24  ║ It Hangs in the Balance                ║ ☠️ Very hard ║ 🟢 10439961859 ║ 🟢 72050269 ║ 🟢 0.062s ║ Combination  ║
-║ 25  ║ Let It Snow                            ║ 🐣 Very easy ║ 🟢 2650453     ║ ⚪           ║ 🟢 0.766s ║              ║
-╚═════╩════════════════════════════════════════╩══════════════╩════════════════╩═════════════╩═══════════╩══════════════╝
+╔════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                               🎅 Advent of Code 2015 🎅                                                ║
+╠═════╦════════════════════════════════════════╦══════════════╦════════════════╦═════════════╦════════════╦══════════════╣
+║ Day ║ Title                                  ║ Difficulty   ║ Part 1         ║ Part 2      ║ Time       ║ Tags         ║
+╠═════╬════════════════════════════════════════╬══════════════╬════════════════╬═════════════╬════════════╬══════════════╣
+║ 1   ║ Not Quite Lisp                         ║ 🐣 Very easy ║ ✅ 232         ║ ✅ 1783     ║ 🟢 1.1ms   ║              ║
+║ 2   ║ I Was Told There Would Be No Math      ║ 🐣 Very easy ║ ✅ 1586300     ║ ✅ 3737498  ║ 🟢 2.1ms   ║              ║
+║ 3   ║ Perfectly Spherical Houses in a Vacuum ║ 🐣 Very easy ║ ✅ 2565        ║ ✅ 2639     ║ 🟢 2.7ms   ║              ║
+║ 4   ║ The Ideal Stocking Stuffer             ║ 🐣 Very easy ║ ✅ 117946      ║ ✅ 3938038  ║ 🔴 2.75s   ║ MD5          ║
+║ 5   ║ Doesn't He Have Intern-Elves For This? ║ 🐣 Very easy ║ ✅ 238         ║ ✅ 69       ║ 🟢 3.7ms   ║ Regex        ║
+║ 6   ║ Probably a Fire Hazard                 ║ 🕺 Easy      ║ ✅ 377891      ║ ✅ 14110788 ║ 🟢 383.1ms ║              ║
+║ 7   ║ Some Assembly Required                 ║ 🕺 Easy      ║ ✅ 3176        ║ ✅ 14710    ║ 🟢 1.3ms   ║ Recursion    ║
+║ 8   ║ Matchsticks                            ║ 🕺 Easy      ║ ✅ 1333        ║ ✅ 2046     ║ 🟢 1.1ms   ║              ║
+║ 9   ║ All in a Single Night                  ║ 🕺 Easy      ║ ✅ 251         ║ ✅ 898      ║ 🟢 17.3ms  ║ Permutation  ║
+║ 10  ║ Elves Look, Elves Say                  ║ 🕺 Easy      ║ ✅ 360154      ║ ✅ 5103798  ║ 🟢 89.6ms  ║              ║
+║ 11  ║ Corporate Policy                       ║ 🐣 Very easy ║ ✅ hepxxyzz    ║ ✅ heqaabcc ║ 🟢 379.4ms ║              ║
+║ 12  ║ JSAbacusFramework.io                   ║ 🕺 Easy      ║ ✅ 119433      ║ ✅ 68466    ║ 🟢 1.4ms   ║ Recursion    ║
+║ 13  ║ Knights of the Dinner Table            ║ 🕺 Easy      ║ ✅ 664         ║ ✅ 640      ║ 🟢 200.7ms ║ Permutation  ║
+║ 14  ║ Reindeer Olympics                      ║ 🕺 Easy      ║ ✅ 2696        ║ ✅ 1084     ║ 🟢 4.2ms   ║              ║
+║ 15  ║ Science for Hungry People              ║ 🔨 Medium    ║ ✅ 18965440    ║ ✅ 15862900 ║ 🟢 52.4ms  ║              ║
+║ 16  ║ Aunt Sue                               ║ 🐣 Very easy ║ ✅ 373         ║ ✅ 260      ║ 🟢 1.3ms   ║              ║
+║ 17  ║ No Such Thing as Too Much              ║ 🔨 Medium    ║ ✅ 4372        ║ ✅ 4        ║ 🟢 16.9ms  ║ Combination  ║
+║ 18  ║ Like a GIF For Your Yard               ║ 🔨 Medium    ║ ✅ 768         ║ ✅ 781      ║ 🟢 65.4ms  ║              ║
+║ 19  ║ Medicine for Rudolph                   ║ 😡 Hard      ║ ✅ 576         ║ ✅ 207      ║ 🟢 5.0ms   ║              ║
+║ 20  ║ Infinite Elves and Infinite Houses     ║ 🔨 Medium    ║ ✅ 776160      ║ ✅ 786240   ║ 🟢 411.3ms ║              ║
+║ 21  ║ RPG Simulator 20XX                     ║ 🔨 Medium    ║ ✅ 78          ║ ✅ 148      ║ 🟢 3.4ms   ║              ║
+║ 22  ║ Wizard Simulator 20XX                  ║ 😡 Hard      ║ ✅ 900         ║ ✅ 1216     ║ 🟢 468.1ms ║ Path-finding ║
+║ 23  ║ Opening the Turing Lock                ║ 🕺 Easy      ║ ✅ 170         ║ ✅ 247      ║ 🟢 0.8ms   ║              ║
+║ 24  ║ It Hangs in the Balance                ║ 💀 Very hard ║ ✅ 10439961859 ║ ✅ 72050269 ║ 🟢 69.5ms  ║ Combination  ║
+║ 25  ║ Let It Snow                            ║ 🐣 Very easy ║ ✅ 2650453     ║ ⚪          ║ 🟢 771.1ms ║              ║
+╚═════╩════════════════════════════════════════╩══════════════╩════════════════╩═════════════╩════════════╩══════════════╝
+🏁 YEAR 2015 DEBRIEF
+╭─────────────────────────────────────────╮
+│ PUZZLES COMPLETE  25/25                 │
+│ ANSWER CHECKS     49/49 verified (100%) │
+│ SOLVER TIME       5.71s                 │
+│ FASTEST DAY       Day 23 · 0.8ms        │
+│ SLOWEST DAY       Day 4 · 2.75s         │
+│ MD5 PUZZLES       1                     │
+╰─────────────────────────────────────────╯
+🏆 ALL ANSWERS VERIFIED

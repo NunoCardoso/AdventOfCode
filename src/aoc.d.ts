@@ -33,6 +33,7 @@ export type UI = {
 }
 
 export type Prod = {
+  input?: boolean
   params?: Params
   answers: Answers
 }

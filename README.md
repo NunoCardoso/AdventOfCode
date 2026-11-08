@@ -79,9 +79,11 @@ Additional, reorganized references are available in [solution guidelines](docs/s
 | ui.keypress       | boolean?                                  | wait for keypress                                                                        |
 | test              | Test?, Test[]?                            | runs tests                                                                               |
 | test.id           | string                                    | tied to the test input file name                                                         |
+| test.input        | boolean, optional                         | defaults to true; set false when this test does not read an input file                   |
 | test.params       | any                                       | additional params: can be whatever                                                       |
 | test.answers      | any                                       | object with part1 and/or part2 answers. It decides if parts should run or be skipped.    |
 | prod              | Prod?                                     | runs final                                                                               |
+| prod.input        | boolean, optional                         | defaults to true; set false when this puzzle does not read an input file                 |
 | prod.params       | any                                       | additional params                                                                        |
 | prod.answers      | any                                       | object with part1 and/or part2 answers. It decides if parts should run or be skipped.    |
 | params            | any                                       | params                                                                                   |

@@ -26,6 +26,7 @@ let config: PuzzleConfig = {
     }
   },
   prod: {
+    input: false,
     params: {
       threshold: 33100000,
       maxHousePresents: 50,

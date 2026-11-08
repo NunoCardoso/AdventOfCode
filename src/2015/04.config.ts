@@ -18,6 +18,7 @@ let config: PuzzleConfig = {
   },
   test: {
     id: 'test',
+    input: false,
     params: {
       secretKey: 'abcdef'
     },
@@ -26,6 +27,7 @@ let config: PuzzleConfig = {
     }
   },
   prod: {
+    input: false,
     params: {
       secretKey: 'ckczppom'
     },
