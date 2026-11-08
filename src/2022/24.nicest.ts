@@ -98,9 +98,7 @@ export default async (lineReader: any, params: Params) => {
       log.info(
         ' ' +
           //  (i === path.head.point[0] ? clc.red(i.toString().padStart(2, '0')) :
-          i
-            .toString()
-            .padStart(2, '0') +
+          i.toString().padStart(2, '0') +
           ' ' +
           clc.green('#') +
           m

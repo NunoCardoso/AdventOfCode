@@ -1,5 +1,3 @@
 # Day {{day}}: {{title}}
 
-> 
-
-Difficulty: 
+> Difficulty:

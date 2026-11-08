@@ -1,4 +1,6 @@
 import { Params } from 'aoc.d'
+import { Location } from 'declarations'
+import { lineIntersect } from 'util/geometry'
 
 export default async (lineReader: any, params: Params) => {
   const log = require('console-log-level')({ level: params.logLevel ?? 'info' })
@@ -6,26 +8,28 @@ export default async (lineReader: any, params: Params) => {
   let part1: number = 0
   let part2: number = 0
 
-  let values: [number, number][] = []
-  for await (const line of lineReader) values.push(line.split(',').map(Number))
+  let tiles: Location[] = []
+  for await (const line of lineReader) tiles.push(line.split(',').map(Number))
 
-  const area = (corner1: [number, number], corner2: [number, number]) =>
+  const area = (corner1: Location, corner2: Location) =>
     (Math.abs(corner2[0] - corner1[0]) + 1) * (Math.abs(corner2[1] - corner1[1]) + 1)
 
-  const solveFor = (): number => {
-    let max = 0
-    for (let i = 0; i < values.length - 1; i++) {
-      for (let j = i + 1; j < values.length; j++) {
-        let a = area(values[i], values[j])
-        //  console.log(values[i], values[j], a)
-        if (a > max) max = a
-      }
+  const approvedForPart2 = (corner1: Location, corner2: Location): boolean => {
+    for (let i = 0; i < tiles.length - 1; i++) {
+      console.log(tiles[i], tiles[i + 1], corner1, corner2, lineIntersect([tiles[i], tiles[i + 1]], [corner1, corner2]))
+      if (lineIntersect([tiles[i], tiles[i + 1]], [corner1, corner2])) return false
     }
-    return max
+    return true
   }
 
-  if (!params.skipPart1) part1 = solveFor()
-  //if (!params.skipPart2) part2 = solveFor()
+  for (let i = 0; i < tiles.length - 1; i++) {
+    for (let j = i + 1; j < tiles.length; j++) {
+      let candidate = area(tiles[i], tiles[j])
+      if (candidate <= part1 && candidate <= part2) continue
+      if (candidate > part1) part1 = candidate
+      if (candidate > part2 && approvedForPart2(tiles[i], tiles[j])) part2 = candidate
+    }
+  }
 
   return { part1, part2 }
 }
