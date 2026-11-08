@@ -45,21 +45,19 @@ export default async (puzzle: PuzzleConfig) => {
     }
 
     const targetFile = isTest ? (run as Test).id : 'input'
-    let lineReader: any
     const file = path.join(__dirname, '../input/', year, '/', `${day}.${targetFile}.txt`)
-    if (fs.existsSync(file)) {
-      lineReader = readline.createInterface({
-        input: fs.createReadStream(file)
-      })
+    if (!fs.existsSync(file)) {
+      throw new Error(`Input file not found: ${file}`)
     }
+    const lineReader: any = readline.createInterface({ input: fs.createReadStream(file) })
 
     if (puzzle.config.tags?.includes('MD5')) {
       log.warn('This will take some time, MD5 puzzle')
     }
 
-    result.time = new Date().getTime()
+    const startedAt = process.hrtime.bigint()
     const answer = await app(lineReader, runParams)
-    result.time = new Date().getTime() - result.time
+    result.time = Number(process.hrtime.bigint() - startedAt) / 1_000_000
 
     if (!runParams.skipPart1) {
       result.part1.skip = false
@@ -151,13 +149,13 @@ export default async (puzzle: PuzzleConfig) => {
 
   if (Object.prototype.hasOwnProperty.call(puzzle, 'test')) {
     if (Array.isArray(puzzle.test)) {
-      puzzle.test.forEach(async (t: Test) => {
+      for (const t of puzzle.test) {
         let output = await doRun(t, true)
         if (!output.skipped) {
           console.info('Running ' + (output.mode ?? 'normal') + ' ⏰  ' + output.time + 'ms')
           printResult(output, true)
         }
-      })
+      }
     } else {
       let output = await doRun(puzzle.test as Test, true)
       if (!output.skipped) {

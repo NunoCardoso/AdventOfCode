@@ -2,16 +2,22 @@ import aoc from 'aoc'
 import { PuzzleConfig } from 'aoc.d'
 import * as path from 'path'
 
-if (process.argv[2]?.length !== 4 && !process.argv[2]?.startsWith('20')) {
-  console.error('usage: ts-node runDay {year} {day}')
-  process.exit()
-}
+const [year, dayArgument] = process.argv.slice(2)
+const day = Number(dayArgument)
 
-if (process.argv[3]?.length < 1 && process.argv[3]?.length > 2) {
-  console.error('usage: ts-node runDay {year} {day}')
-  process.exit()
+if (!/^\d{4}$/.test(year ?? '') || !Number.isInteger(day) || day < 1 || day > 25) {
+  console.error('usage: npm run day -- {year} {day} (year: four digits, day: 1-25)')
+  process.exitCode = 1
+} else {
+  const puzzleConfigPath = path.join(__dirname, 'src', year, String(day).padStart(2, '0') + '.config')
+  try {
+    const rawPuzzleConfig: PuzzleConfig = require(puzzleConfigPath).default
+    void aoc(rawPuzzleConfig).catch((error: unknown) => {
+      console.error(error)
+      process.exitCode = 1
+    })
+  } catch (error) {
+    console.error(`Unable to load puzzle config for ${year} day ${day}:`, error)
+    process.exitCode = 1
+  }
 }
-
-let puzzleConfigPath = path.join(__dirname, 'src', process.argv[2], process.argv[3].padStart(2, '0') + '.config')
-const rawPuzzleConfig: PuzzleConfig = require(puzzleConfigPath).default
-aoc(rawPuzzleConfig)

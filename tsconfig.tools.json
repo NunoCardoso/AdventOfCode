@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["runDay.ts", "runYear.ts", "makeDay.ts"],
+  "compilerOptions": {
+    "types": ["node"]
+  }
+}

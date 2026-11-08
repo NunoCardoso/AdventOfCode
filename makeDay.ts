@@ -1,70 +1,70 @@
-import { exec } from 'node:child_process'
-import * as fs from 'fs'
-import * as path from 'path'
+import * as fs from 'node:fs'
+import * as https from 'node:https'
+import * as path from 'node:path'
 
-if (
-  process.argv[2]?.length !== 4 &&
-  !process.argv[2]?.startsWith('20') &&
-  !process.argv[3]?.match(/^\d+$/) &&
-  !(process.argv[2]?.length > 0)
-) {
-  console.error('usage: ts-node makePuzzle {year} {day} {title}')
-  process.exit()
+const [year, dayArgument, ...titleParts] = process.argv.slice(2)
+const day = Number(dayArgument)
+const title = titleParts.join(' ').trim() || `Day ${day}`
+
+if (!/^\d{4}$/.test(year ?? '') || !Number.isInteger(day) || day < 1 || day > 25) {
+  console.error('usage: npm run makeDay -- {year} {day} [title] (year: four digits, day: 1-25)')
+  process.exitCode = 1
+} else {
+  const root = __dirname
+  const yearDirectory = path.join(root, 'src', year)
+  const inputDirectory = path.join(root, 'input', year)
+  const dayName = String(day).padStart(2, '0')
+  const configPath = path.join(yearDirectory, `${dayName}.config.ts`)
+  const sessionPath = path.join(root, '.aocrc')
+
+  const createDay = async () => {
+    if (fs.existsSync(configPath)) throw new Error(`${configPath} already exists`)
+    if (!fs.existsSync(sessionPath)) throw new Error('Missing .aocrc; add your Advent of Code session token first')
+
+    const session = fs.readFileSync(sessionPath, 'utf8').trim()
+    if (!session) throw new Error('.aocrc is empty')
+
+    // Fetch before creating files, so a failed request cannot leave a partial day scaffold.
+    const input = await new Promise<string>((resolve, reject) => {
+      const request = https.get(
+        `https://adventofcode.com/${year}/day/${day}/input`,
+        { headers: { Cookie: `session=${session}` } },
+        (response) => {
+          const chunks: Buffer[] = []
+          response.on('data', (chunk: Buffer) => chunks.push(chunk))
+          response.on('end', () => {
+            if (response.statusCode !== 200) {
+              reject(new Error(`Advent of Code returned HTTP ${response.statusCode}`))
+              return
+            }
+            resolve(Buffer.concat(chunks).toString('utf8'))
+          })
+        }
+      )
+      request.on('error', reject)
+    })
+
+    fs.mkdirSync(yearDirectory, { recursive: true })
+    fs.mkdirSync(inputDirectory, { recursive: true })
+    fs.writeFileSync(path.join(inputDirectory, `${dayName}.input.txt`), input)
+    fs.writeFileSync(path.join(inputDirectory, `${dayName}.test.txt`), '')
+    fs.copyFileSync(path.join(root, 'src', 'template', 'index.ts'), path.join(yearDirectory, `${dayName}.ts`))
+
+    const configTemplate = fs.readFileSync(path.join(root, 'src', 'template', 'config.ts.template'), 'utf8')
+    const config = configTemplate
+      .replace(/\{\{year}}/g, year)
+      .replace(/\{\{day}}/g, String(day))
+      .replace(/\{\{title}}/g, JSON.stringify(title))
+    fs.writeFileSync(configPath, config)
+
+    const readmeTemplate = fs.readFileSync(path.join(root, 'src', 'template', 'day.readme.md'), 'utf8')
+    const readme = readmeTemplate.replace(/\{\{day}}/g, String(day)).replace(/\{\{title}}/g, title)
+    fs.writeFileSync(path.join(yearDirectory, `${dayName}.readme.md`), readme)
+    console.log(`Created ${year} day ${day}`)
+  }
+
+  void createDay().catch((error: unknown) => {
+    console.error(error instanceof Error ? error.message : error)
+    process.exitCode = 1
+  })
 }
-
-let year = process.argv[2]
-let day = process.argv[3]
-let day2digit = process.argv[3].padStart(2, '0')
-let title = process.argv[4]
-
-// fix year dir
-let newFileDirPath = path.join(__dirname, '/src/', year, '/')
-if (!fs.existsSync(newFileDirPath)) fs.mkdirSync(newFileDirPath)
-
-// fix input dir
-let newInputDirPath = path.join(__dirname, '/input/', year, '/')
-if (!fs.existsSync(newInputDirPath)) fs.mkdirSync(newInputDirPath)
-
-// check if config exists
-let newFileConfigPath = path.join(__dirname, '/src/', year, '/', day2digit + '.config.ts')
-if (fs.existsSync(newFileConfigPath)) {
-  console.error('Error: ' + newFileConfigPath + ' exists')
-  process.exit()
-}
-
-// make input.txt
-let newInputFilePath = path.join(__dirname, '/input/', year, '/', day2digit + '.input.txt')
-
-// read cookie info
-let session = fs.readFileSync(path.join(__dirname, '.aocrc'), 'utf8')
-
-exec(`curl 'https://adventofcode.com/${year}/day/${day}/input' -H 'Cookie: session=${session}' > ${newInputFilePath}`)
-
-// make test.txt
-let newTextFilePath = path.join(__dirname, '/input/', year, '/', day2digit + '.test.txt')
-let file = fs.openSync(newTextFilePath, 'a')
-fs.closeSync(file)
-
-// make puzzle file
-let newFilePuzzlePath = path.join(__dirname, '/src/', year, '/', day2digit + '.ts')
-fs.copyFileSync(path.join(__dirname, '/src/', 'template', '/', 'index.ts'), newFilePuzzlePath)
-
-// make config file
-let content = fs.readFileSync(__dirname + '/src/template/config.ts.template', 'utf8')
-content = content
-  .replace(/\{\{year}}/g, year)
-  .replace(/\{\{day}}/g, day)
-  .replace(/\{\{title}}/g, title)
-
-file = fs.openSync(newFileConfigPath, 'a')
-fs.writeSync(file, content)
-fs.closeSync(file)
-
-// make readme file
-content = fs.readFileSync(__dirname + '/src/template/day.readme.md', 'utf8')
-content = content.replace(/\{\{day}}/g, day).replace(/\{\{title}}/g, title)
-
-file = fs.openSync(path.join(newFileDirPath, day2digit + '.readme.md'), 'w')
-fs.writeSync(file, content)
-fs.closeSync(file)
-console.log('done')
