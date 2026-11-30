@@ -1,10 +1,10 @@
 import { Location } from 'declarations'
 
 export default async (lineReader: any) => {
-  const locationsPart1 = new Set<string>()
+  const locationsPart1 = new Set<string>(['0,0'])
   const currentPositionPart1: Location = [0, 0]
 
-  const locationsPart2 = new Set<string>()
+  const locationsPart2 = new Set<string>(['0,0'])
   const currentPositionSantaPart2: Location = [0, 0]
   const currentPositionRobotSantaPart2: Location = [0, 0]
 
@@ -16,11 +16,14 @@ export default async (lineReader: any) => {
     map.add(location[0] + ',' + location[1])
   }
 
+  let step = 0
+
   for await (const line of lineReader) {
-    line.split('').forEach((direction: string, i: number) => {
+    for (const direction of line) {
       move(direction, currentPositionPart1, locationsPart1)
-      move(direction, i % 2 === 1 ? currentPositionRobotSantaPart2 : currentPositionSantaPart2, locationsPart2)
-    })
+      move(direction, step % 2 === 1 ? currentPositionRobotSantaPart2 : currentPositionSantaPart2, locationsPart2)
+      step++
+    }
   }
 
   return {
