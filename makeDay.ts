@@ -34,7 +34,7 @@ if (!/^\d{4}$/.test(year ?? '') || !Number.isInteger(day) || day < 1 || day > 25
           response.on('data', (chunk: Buffer) => chunks.push(chunk))
           response.on('end', () => {
             if (response.statusCode !== 200) {
-              reject(new Error(`Advent of Code returned HTTP ${response.statusCode}`))
+              reject(new Error(`Advent of Code returned HTTP ${response.statusCode}, ${Buffer.concat(chunks).toString('utf8').trim()}`))
               return
             }
             resolve(Buffer.concat(chunks).toString('utf8'))
