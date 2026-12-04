@@ -1,5 +1,3 @@
-import { countLandlockedSlots, newlyLandlockedSlots } from './12'
-
 describe('2025/12 packing heuristic', () => {
   test('counts empty cells enclosed by occupied cells', () => {
     expect(

@@ -11,7 +11,7 @@ let config: PuzzleConfig = {
     code: 'dirty',
     difficulty: 0
   },
-  logLevel: 'debug',
+  logLevel: 'info',
   test: {
     id: 'test',
     answers: {
