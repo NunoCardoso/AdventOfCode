@@ -5,11 +5,11 @@ let config: PuzzleConfig = {
     title: 'Fulminating Farmland',
     year: 2026,
     day: 2,
-    result: 'unfinished',
+    result: 'finished',
     status: 'solved',
     speed: 'fast',
-    code: 'dirty',
-    difficulty: 0
+    code: 'clean',
+    difficulty: 2
   },
   logLevel: 'debug',
   test: [

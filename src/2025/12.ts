@@ -43,7 +43,7 @@ export default async (lineReader: any, params: Params) => {
     currentPath: string[],
     avaliableSlots: number,
     totalSlotsToFill: number,
-    landLockedSlots
+    landLockedSlots: number
   ): boolean => {
     // first, let's see if we succeed
     if (totalPresentsLeft === 0) return true
