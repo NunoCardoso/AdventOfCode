@@ -1,8 +1,8 @@
 import { describe, expect, test } from '@jest/globals'
-import { rotate } from './grid'
+import { flipHorizontal, flipVertical, rotate } from './grid'
 
 describe('util/grid', () => {
-  test('rotate north', () => {
+  test('rotate 0', () => {
     let grid = [
       [1, 2, 3],
       [4, 5, 6],
@@ -52,5 +52,33 @@ describe('util/grid', () => {
       [1, 4, 7]
     ]
     expect(rotate(grid, '<')).toEqual(expected)
+  })
+
+  test('flip horizontal ', () => {
+    let grid = [
+      [1, 2, 3],
+      [4, 5, 6],
+      [7, 8, 9]
+    ]
+    let expected = [
+      [3, 2, 1],
+      [6, 5, 4],
+      [9, 8, 7]
+    ]
+    expect(flipHorizontal(grid)).toEqual(expected)
+  })
+
+  test('flip vertical', () => {
+    let grid = [
+      [1, 2, 3],
+      [4, 5, 6],
+      [7, 8, 9]
+    ]
+    let expected = [
+      [7, 8, 9],
+      [4, 5, 6],
+      [1, 2, 3]
+    ]
+    expect(flipVertical(grid)).toEqual(expected)
   })
 })
