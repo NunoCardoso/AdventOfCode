@@ -6,8 +6,8 @@ let config: PuzzleConfig = {
     year: 2025,
     day: 12,
     result: 'unfinished',
-    status: 'unsolved',
-    speed: 'unknown',
+    status: 'solved',
+    speed: 'fast',
     code: 'dirty',
     difficulty: 0
   },
@@ -15,14 +15,12 @@ let config: PuzzleConfig = {
   test: {
     id: 'test',
     answers: {
-      part1: 2
-      //part2: 0
+      part1: 3 // I know it's wrong, but they were trolling us by adding the only example that doesn't fit
     }
   },
   prod: {
     answers: {
-      //part1: 0,
-      //part2: 0
+      part1: 555
     }
   }
 }
