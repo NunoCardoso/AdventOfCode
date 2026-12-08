@@ -1,8 +1,8 @@
-import type { Direction, World } from 'declarations'
+import type { Direction } from 'declarations'
 
 export const rotate = <T extends any[][]>(grid: T, direction: Direction): T => {
-  if (direction === '^') return grid
   let newGrid = grid.map((p) => p.slice()) as T
+  if (direction === '^') return newGrid
   if (direction === '>') {
     for (var row = 0; row < grid.length; row++)
       for (var col = 0; col < grid[0].length; col++) newGrid[col][grid.length - 1 - row] = grid[row][col]

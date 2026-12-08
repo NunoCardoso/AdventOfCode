@@ -11,18 +11,18 @@ let config: PuzzleConfig = {
     code: 'dirty',
     difficulty: 0
   },
-  logLevel: 'info',
+  logLevel: 'warn',
   test: {
     id: 'test',
     answers: {
-      //part1: 7,
-      part2: 33
+      //  part1: 7,
+      //  part2: 33
     }
   },
   prod: {
     answers: {
-      //part1: 488,
-      part2: 0
+      part1: 488
+      // part2: 0
     }
   }
 }
